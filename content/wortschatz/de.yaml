@@ -76,6 +76,54 @@ entries:
     tags: [funny]
     priority: 1
 
+  - term: Das geht mir auf den Keks!
+    de: Das nervt mich.
+    type: phrase
+    tags: [common]
+    priority: 1
+
+  - term: Mir platzt gleich der Kragen!
+    de: Ich werde gleich richtig wütend.
+    type: sentence
+    tags: [common]
+    priority: 1
+
+  - term: Jetzt haben wir den Salat!
+    de: Jetzt müssen wir mit dem Schlamassel klarkommen.
+    type: sentence
+    tags: [common, funny]
+    priority: 1
+
+  - term: Das ist mir wurscht!
+    de: Das ist mir egal.
+    type: phrase
+    tags: [common]
+    priority: 1
+
+  - term: Es schüttet wie aus Eimern.
+    de: Es regnet sehr stark.
+    type: sentence
+    tags: [common]
+    priority: 1
+
+  - term: In die Hose gehen
+    de: Misslingen oder schiefgehen.
+    type: phrase
+    tags: [common, funny]
+    priority: 1
+
+  - term: Das ist doch der Gipfel!
+    de: Das geht wirklich zu weit!
+    type: sentence
+    tags: [common]
+    priority: 1
+
+  - term: Da haben wir die Bescherung!
+    de: Jetzt ist genau das passiert, was wir nicht wollten.
+    type: sentence
+    tags: [common, funny]
+    priority: 1
+
   # ── Priority 2: absurd if you think about it
 
   - term: Jetzt geht's um die Wurst.
@@ -124,4 +172,100 @@ entries:
     de: Denkste! / Daraus wird nichts.
     type: word
     tags: [funny]
+    priority: 2
+
+  - term: Jetzt ist der Ofen aus!
+    de: Jetzt ist endgültig Schluss.
+    type: sentence
+    tags: [funny]
+    priority: 2
+
+  - term: Das ist zum Mäusemelken!
+    de: Das ist zum Verzweifeln!
+    type: sentence
+    tags: [funny]
+    priority: 2
+
+  - term: Heiliger Bimbam!
+    de: Ausruf bei Überraschung oder Erstaunen.
+    type: phrase
+    tags: [funny]
+    priority: 2
+
+  - term: Hast du einen Vogel?
+    de: Spinnst du? Ein unhöflicher Ausdruck von Unglauben.
+    type: question
+    tags: [rude]
+    priority: 2
+
+  - term: Das kannst du deiner Oma erzählen!
+    de: Das glaube ich dir nicht.
+    type: sentence
+    tags: [funny, rude]
+    priority: 2
+
+  - term: Himmel, Arsch und Zwirn!
+    de: Derber Ausruf bei Ärger oder Überraschung.
+    type: phrase
+    tags: [vulgar]
+    priority: 2
+
+  - term: Da brat mir einer einen Storch!
+    de: Das hätte ich nicht erwartet!
+    type: sentence
+    tags: [funny]
+    priority: 2
+
+  - term: Jemandem auf den Sack gehen
+    de: Jemanden sehr nerven.
+    type: phrase
+    tags: [vulgar]
+    priority: 2
+
+  - term: Ich bin im Arsch.
+    de: Ich bin komplett fertig oder erschöpft.
+    type: sentence
+    tags: [vulgar]
+    priority: 2
+
+  - term: Mich trifft der Schlag!
+    de: Ich bin völlig verblüfft oder erschrocken.
+    type: sentence
+    tags: [funny]
+    priority: 2
+
+  - term: Das ist mir scheißegal.
+    de: Das ist mir vollkommen egal.
+    type: sentence
+    tags: [vulgar]
+    priority: 2
+
+  - term: Leck mich am Arsch!
+    de: Derb für „Lass mich in Ruhe!“; kann auch ein Ausruf des Erstaunens sein.
+    type: sentence
+    tags: [rude, vulgar]
+    priority: 2
+
+  - term: Das ist zum Kotzen!
+    de: Das ist widerlich oder furchtbar ärgerlich.
+    type: sentence
+    tags: [vulgar]
+    priority: 2
+
+  - term: Was für ein Scheiß!
+    de: Derber Ausruf, wenn etwas sehr schlecht oder ärgerlich ist.
+    type: phrase
+    tags: [vulgar]
+    priority: 2
+
+  - term: Da lachen ja die Hühner!
+    de: Das ist lächerlich oder völlig unglaubwürdig.
+    type: sentence
+    tags: [funny]
+    priority: 2
+
+  - term: Du kannst mich mal!
+    de: Unhöflich für „Lass mich in Ruhe, ich mache da nicht mit.“
+    type: sentence
+    tags: [rude]
     priority: 2

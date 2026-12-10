@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { PRIORITIES, TYPES, type Entry } from '#lib/wortschatz.ts';
+	import { PRIORITIES, TYPES } from '#lib/wortschatz.ts';
 	import { Progress, MAX_BOX } from '#lib/progress.svelte.ts';
 	import Practice from '#lib/Practice.svelte';
 	import GitHub from '#lib/icons/GitHub.svelte';
@@ -52,23 +52,36 @@
 	<title>{deck.language} → {deck.target} · Wortschatz</title>
 </svelte:head>
 
-<main>
-	<a class="back muted" href={resolve('/wortschatz')}>← Wortschatz</a>
-	<h1>{deck.flag} {deck.language} <span class="muted">→ {deck.target}</span></h1>
-	{#if deck.links.length}
-		<p class="sources muted">
-			Mehr:
-			{#each deck.links as l, i (l.url)}{#if i}, {/if}<a href={l.url} rel="noopener">{l.label}</a>{/each}
-		</p>
-	{/if}
+<main class="wide">
+	<a class="back mono" href={resolve('/wortschatz')}>← Wortschatz</a>
 
-	<div class="mode" role="tablist">
-		<button role="tab" aria-selected={mode === 'list'} onclick={() => (mode = 'list')}>Liste</button>
-		<button role="tab" aria-selected={mode === 'practice'} onclick={() => (mode = 'practice')}>Üben</button>
-	</div>
+	<header class="deck-head">
+		<div class="deck-title">
+			<span class="big-flag">{deck.flag}</span>
+			<div>
+				<span class="mono muted">{deck.entries.length} Einträge · Ziel: {deck.target}</span>
+				<h1>{deck.language}</h1>
+				{#if deck.links.length}
+					<p class="sources muted">
+						Mehr:
+						{#each deck.links as l, i (l.url)}{#if i}, {/if}<a href={l.url} rel="noopener">{l.label}</a>{/each}
+					</p>
+				{/if}
+			</div>
+		</div>
 
-	<div class="filters">
-		<input type="search" placeholder="Suchen…" bind:value={query} aria-label="Suchen" />
+		<div class="mode" role="tablist" aria-label="Ansicht wählen">
+			<button role="tab" aria-selected={mode === 'list'} onclick={() => (mode = 'list')}>
+				Liste
+			</button>
+			<button role="tab" aria-selected={mode === 'practice'} onclick={() => (mode = 'practice')}>
+				Üben
+			</button>
+		</div>
+	</header>
+
+	<div class="filters-card">
+		<input type="search" placeholder="In {deck.language} suchen…" bind:value={query} aria-label="Suchen" />
 		<div class="chips">
 			{#each PRIORITIES as p (p)}
 				<button class="chip" aria-pressed={priority === p} onclick={() => (priority = priority === p ? null : p)}>
@@ -81,20 +94,25 @@
 					{TYPE_LABEL[t]}
 				</button>
 			{/each}
-			<span class="sep"></span>
-			{#each allTags as t (t)}
-				<button class="chip" aria-pressed={tags.includes(t)} onclick={() => toggleTag(t)}>#{t}</button>
-			{/each}
+			{#if allTags.length}
+				<span class="sep"></span>
+				{#each allTags as t (t)}
+					<button class="chip" aria-pressed={tags.includes(t)} onclick={() => toggleTag(t)}>#{t}</button>
+				{/each}
+			{/if}
 		</div>
 	</div>
 
 	{#if mode === 'practice' && progress}
 		<Practice entries={filtered} {progress} language={deck.language} target={deck.target} speech={deck.speech} />
 	{:else}
-		<p class="count muted">{filtered.length} von {deck.entries.length}</p>
+		<div class="list-bar">
+			<span class="mono muted">{filtered.length} von {deck.entries.length} angezeigt</span>
+		</div>
+
 		<ul class="entries">
 			{#each filtered as e (e.id)}
-				<li>
+				<li class="entry-card">
 					<div class="head">
 						<span class="term">{e.term}{#if deck.speech}<Speak text={e.term} lang={deck.speech} />{/if}</span>
 						{#if progress && progress.box(e.id) > 0}
@@ -105,12 +123,13 @@
 					</div>
 					<div class="de">{e.de}</div>
 					{#if e.literal}<div class="literal muted">wörtlich: {e.literal}</div>{/if}
-					{#if e.note}<div class="note">{e.note}</div>{/if}
+					{#if e.note}<div class="note muted">{e.note}</div>{/if}
 					{#if e.example}
 						<div class="example"><i>{e.example.term}</i> — {e.example.de}</div>
 					{/if}
-					<div class="meta muted">
-						{PRIORITY_LABEL[e.priority]} · {TYPE_LABEL[e.type]} · {e.tags.map((t) => `#${t}`).join(' ')}
+					<div class="meta mono muted">
+						{PRIORITY_LABEL[e.priority]} · {TYPE_LABEL[e.type]}
+						{#if e.tags.length}· {e.tags.map((t) => `#${t}`).join(' ')}{/if}
 					</div>
 				</li>
 			{/each}
@@ -118,136 +137,230 @@
 	{/if}
 
 	<p class="edit muted">
-		<a href="{REPO}/edit/main/content/wortschatz/{deck.code}.yaml"><GitHub /> Fehler gefunden oder Ergänzung? Auf GitHub bearbeiten</a>
+		<a href="{REPO}/edit/main/content/wortschatz/{deck.code}.yaml">
+			<GitHub /> Fehler gefunden oder Ergänzung? Auf GitHub bearbeiten
+		</a>
 	</p>
 </main>
 
 <style>
 	.back {
-		font-size: 0.9rem;
+		display: inline-block;
+		margin-bottom: 1rem;
+		color: var(--muted);
 		text-decoration: none;
 	}
-	h1 {
-		margin-top: 0.75rem;
+
+	.back:hover {
+		color: var(--accent);
 	}
+
+	.deck-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+		margin-bottom: 1.5rem;
+	}
+
+	.deck-title {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.big-flag {
+		font-size: 2.75rem;
+		line-height: 1;
+	}
+
+	.deck-title h1 {
+		margin: 0.1rem 0 0;
+	}
+
 	.sources {
-		margin: 0;
-		font-size: 0.9rem;
+		margin: 0.25rem 0 0;
+		font-size: 0.88rem;
 	}
-	h1 .muted {
-		font-weight: 400;
-	}
+
 	.mode {
 		display: inline-flex;
-		margin: 1.25rem 0 1rem;
-		padding: 3px;
-		background: var(--surface);
+		padding: 4px;
+		background: var(--surface-soft);
 		border: 1px solid var(--line);
-		border-radius: 999px;
+		border-radius: var(--radius-pill);
 	}
+
 	.mode button {
 		border: none;
 		background: none;
-		padding: 0.35rem 1rem;
-		border-radius: 999px;
+		padding: 0.4rem 1.1rem;
+		border-radius: var(--radius-pill);
+		font-size: 0.88rem;
+		font-weight: 500;
 		color: var(--muted);
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease;
 	}
+
 	.mode button[aria-selected='true'] {
-		background: var(--ink);
-		color: var(--bg);
+		background: var(--accent);
+		color: #ffffff;
 	}
-	.filters {
+
+	.filters-card {
 		display: grid;
-		gap: 0.75rem;
-		margin-bottom: 1.25rem;
+		gap: 0.8rem;
+		padding: 1.1rem;
+		background: var(--glass);
+		backdrop-filter: blur(14px);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-bento);
+		box-shadow: var(--shadow-sm);
+		margin-bottom: 1.4rem;
 	}
+
 	input[type='search'] {
 		width: 100%;
-		padding: 0.7rem 0.9rem;
-		background: var(--surface);
+		padding: 0.72rem 1rem;
+		background: var(--surface-soft);
 		border: 1px solid var(--line);
-		border-radius: var(--radius);
+		border-radius: var(--radius-pill);
 	}
+
+	input[type='search']:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 0 0 3px rgb(13 148 136 / 0.12);
+	}
+
 	.chips {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem;
 		align-items: center;
 	}
+
 	.chip {
-		padding: 0.2rem 0.7rem;
-		font-size: 0.85rem;
+		padding: 0.25rem 0.75rem;
+		font-size: 0.82rem;
 		border: 1px solid var(--line);
-		border-radius: 999px;
-		background: none;
+		border-radius: var(--radius-pill);
+		background: var(--surface-card);
 		color: var(--muted);
+		transition:
+			border-color 0.15s ease,
+			color 0.15s ease;
 	}
+
+	.chip:hover {
+		border-color: var(--accent);
+		color: var(--ink);
+	}
+
 	.chip[aria-pressed='true'] {
 		background: var(--accent-soft);
 		border-color: var(--accent);
 		color: var(--accent);
+		font-weight: 500;
 	}
+
 	.sep {
 		width: 1px;
-		height: 1.2rem;
+		height: 1.1rem;
 		background: var(--line);
-		margin: 0 0.2rem;
+		margin: 0 0.15rem;
 	}
-	.count {
-		font-size: 0.85rem;
-		margin: 0 0 0.5rem;
+
+	.list-bar {
+		margin-bottom: 0.85rem;
 	}
+
 	.entries {
 		list-style: none;
 		padding: 0;
 		margin: 0;
-		border-top: 1px solid var(--line);
-	}
-	.entries li {
-		padding: 1rem 0.25rem;
-		border-bottom: 1px solid var(--line);
 		display: grid;
-		gap: 0.2rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.9rem;
 	}
+
+	.entry-card {
+		padding: 1.2rem 1.3rem;
+		background: var(--glass);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-sm);
+		display: grid;
+		gap: 0.3rem;
+		align-content: start;
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
+
+	.entry-card:hover {
+		border-color: rgb(13 148 136 / 0.3);
+		box-shadow: var(--shadow-md);
+	}
+
 	.head {
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
 		align-items: baseline;
 	}
+
 	.term {
-		font-family: var(--serif);
-		font-size: 1.3rem;
+		font-size: 1.18rem;
 		font-weight: 600;
+		letter-spacing: -0.015em;
 	}
+
 	.level {
 		color: var(--good);
 		font-size: 0.65rem;
 		letter-spacing: 2px;
 		white-space: nowrap;
 	}
+
 	.de {
 		color: var(--accent);
+		font-weight: 500;
 	}
+
 	.literal,
 	.note,
 	.example {
-		font-size: 0.92rem;
+		font-size: 0.9rem;
 	}
+
 	.literal {
 		font-style: italic;
 	}
+
+	.meta {
+		font-size: 0.7rem;
+		margin-top: 0.3rem;
+	}
+
 	.edit {
 		margin-top: 2.5rem;
 		font-size: 0.85rem;
 	}
+
 	.edit a {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
+		text-decoration: none;
 	}
-	.meta {
-		font-size: 0.78rem;
-		margin-top: 0.2rem;
+
+	@media (max-width: 700px) {
+		.entries {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>
