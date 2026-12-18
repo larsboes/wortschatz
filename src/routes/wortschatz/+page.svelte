@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageMeta from '#lib/PageMeta.svelte';
 	import { resolve } from '$app/paths';
 	import { matches } from '#lib/search.ts';
 
@@ -10,9 +11,10 @@
 	const totalEntries = $derived(data.decks.reduce((sum, d) => sum + d.count, 0));
 </script>
 
-<svelte:head>
-	<title>Wortschatz · Lars Boes</title>
-</svelte:head>
+<PageMeta
+	title="Wortschatz · Lars Boes"
+	description="Wörter, Ausdrücke und Dialekte, die ich auf Reisen und im Alltag sammle – immer mit Deutsch als Ziel."
+/>
 
 <main class="wide">
 	<header class="page-head">

@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<meta name="color-scheme" content="light dark" />
 		<script>
+			// Apply a stored colour scheme override before first paint. See src/lib/theme.ts.
 			try {
-				if (localStorage.getItem('theme') === 'dark') {
-					document.documentElement.dataset.theme = 'dark';
-				}
+				const s = localStorage.getItem('theme');
+				if (s === 'light' || s === 'dark') document.querySelector('meta[name="color-scheme"]').content = s;
 			} catch {}
 		</script>
 		%sveltekit.head%
