@@ -78,6 +78,11 @@ h3 {
 	font-weight: 600;
 	letter-spacing: -0.028em;
 	line-height: 1.08;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
 }
 
 h1 {
@@ -109,6 +114,7 @@ a:hover {
 	font-size: 0.74rem;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
 }
 
 .eyebrow {
