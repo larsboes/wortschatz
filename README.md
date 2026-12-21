@@ -25,7 +25,7 @@ bun run preview      # serves build/; restart it after each build, it keeps the 
 ## Where things are
 
 - **Profile links** (header, footer, home page): [`src/lib/links.ts`](src/lib/links.ts).
-- **Projects:** [`src/lib/projects.ts`](src/lib/projects.ts). Each has a status (in progress, upcoming, live, planned); `featured` ones show on the home page.
+- **Projects:** [`src/lib/projects.ts`](src/lib/projects.ts). Use `live`, `fork` or `private` for the project status. The home page shows `featured` entries. The `reading` list links to other people's repositories.
 - **About, Now and work history:** [`src/lib/about.ts`](src/lib/about.ts). `now` also feeds the home page.
 - **Notes and devlogs:** one Markdown file per note in [`content/notes/`](content/notes/), with `title`, `date`, `summary`, optional `tags` and `project` (a project slug) in the front matter. `draft: true` keeps a note out of the build. The Notes menu item appears once one note is published.
 - **Trips:** [`src/lib/trips.ts`](src/lib/trips.ts). Give each trip a `month` (`"2026-10"`); the site sorts by it, draws the map route in that order and adds it to the Atom feed ([`src/routes/feed.xml/+server.ts`](src/routes/feed.xml/+server.ts)). Photos go in [`src/lib/assets/trips/`](src/lib/assets/trips/); a trip names each one by file name. The build makes AVIF, WebP and JPEG versions, and fails if a named photo is missing.
