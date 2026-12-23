@@ -233,7 +233,7 @@
 
 	.actions .reveal {
 		background: var(--accent);
-		color: #ffffff;
+		color: var(--on-accent);
 		border-color: var(--accent);
 	}
 

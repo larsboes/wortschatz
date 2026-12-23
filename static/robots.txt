@@ -1,3 +1,5 @@
-# allow crawling everything by default
+# Allow crawling of everything.
 User-agent: *
 Disallow:
+
+Sitemap: https://larsboes.github.io/sitemap.xml

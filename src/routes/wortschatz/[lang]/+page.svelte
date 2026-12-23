@@ -1,15 +1,19 @@
 <script lang="ts">
+	import PageMeta from '#lib/PageMeta.svelte';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { PRIORITIES, TYPES } from '#lib/wortschatz.ts';
 	import { Progress, MAX_BOX } from '#lib/progress.svelte.ts';
 	import Practice from '#lib/Practice.svelte';
 	import GitHub from '#lib/icons/GitHub.svelte';
 	import Speak from '#lib/Speak.svelte';
-	import { matches } from '#lib/search.ts';
+	import { entryAnchor, matches } from '#lib/search.ts';
 	import { REPO } from '#lib/site.ts';
 
 	let { data } = $props();
 	const deck = $derived(data.deck);
+	/** Entry anchor in the URL, e.g. from a search result. `:target` misses client-side jumps. */
+	const hash = $derived(page.url.hash.slice(1));
 
 	const TYPE_LABEL: Record<string, string> = {
 		word: 'Wort',
@@ -48,9 +52,10 @@
 		(tags = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);
 </script>
 
-<svelte:head>
-	<title>{deck.language} → {deck.target} · Wortschatz</title>
-</svelte:head>
+<PageMeta
+	title="{deck.language} → {deck.target} · Wortschatz"
+	description="{deck.entries.length} Einträge: {deck.language} → {deck.target}."
+/>
 
 <main class="wide">
 	<a class="back mono" href={resolve('/wortschatz')}>← Wortschatz</a>
@@ -112,7 +117,7 @@
 
 		<ul class="entries">
 			{#each filtered as e (e.id)}
-				<li class="entry-card">
+				<li class="entry-card" class:hit={hash === entryAnchor(e.id)} id={entryAnchor(e.id)}>
 					<div class="head">
 						<span class="term">{e.term}{#if deck.speech}<Speak text={e.term} lang={deck.speech} />{/if}</span>
 						{#if progress && progress.box(e.id) > 0}
@@ -207,7 +212,7 @@
 
 	.mode button[aria-selected='true'] {
 		background: var(--accent);
-		color: #ffffff;
+		color: var(--on-accent);
 	}
 
 	.filters-card {
@@ -287,7 +292,14 @@
 		gap: 0.9rem;
 	}
 
+	/* Jumped to from search: clear the sticky header and mark the entry. */
+	.entry-card.hit {
+		border-color: var(--accent);
+		box-shadow: 0 0 0 3px var(--accent-soft);
+	}
+
 	.entry-card {
+		scroll-margin-top: 5rem;
 		padding: 1.2rem 1.3rem;
 		background: var(--glass);
 		border: 1px solid var(--line);
