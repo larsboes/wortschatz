@@ -14,7 +14,7 @@ entries:
   # ── Priority 1: what native speakers say all the time
 
   - term: Passt schon.
-    de: Alles von „super" bis „ich bin enttäuscht, sag's aber nicht"
+    de: Alles von „super“ bis „ich bin enttäuscht, sag's aber nicht“
     type: phrase
     tags: [common]
     priority: 1

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageMeta from '#lib/PageMeta.svelte';
 	import { resolve } from '$app/paths';
-	import { matches } from '#lib/search.ts';
+	import { entryAnchor, matches } from '#lib/search.ts';
 
 	let { data } = $props();
 
@@ -12,7 +12,7 @@
 </script>
 
 <PageMeta
-	title="Wortschatz · Lars Boes"
+	title="Wortschatz · Ausdrücke und Dialekte auf Deutsch"
 	description="Wörter, Ausdrücke und Dialekte, die ich auf Reisen und im Alltag sammle – immer mit Deutsch als Ziel."
 />
 
@@ -21,7 +21,7 @@
 		<span class="eyebrow mono">{data.decks.length} Listen · {totalEntries} Einträge</span>
 		<h1>Wortschatz</h1>
 		<p class="lead muted">
-			Wörter, Ausdrücke und Dialekte, die ich auf Reisen und im Alltag sammle—immer mit Deutsch
+			Wörter, Ausdrücke und Dialekte, die ich auf Reisen und im Alltag sammle – immer mit Deutsch
 			als Ziel.
 		</p>
 
@@ -51,12 +51,12 @@
 			{:else}
 				<div class="results-grid">
 					{#each results.slice(0, LIMIT) as e (e.deck + e.id)}
-						<a class="result-card" href={resolve('/[lang]', { lang: e.deck })}>
+						<a class="result-card" href={resolve('/[lang]', { lang: e.deck }) + '#' + entryAnchor(e.id)}>
 							<div class="result-top">
-								<span class="flag">{e.flag}</span>
+								<span class="flag" aria-hidden="true">{e.flag}</span>
 								<span class="mono muted">{e.deck}</span>
 							</div>
-							<strong class="term">{e.term}</strong>
+							<strong class="term" lang={e.deck}>{e.term}</strong>
 							<span class="de">{e.de}</span>
 						</a>
 					{/each}
@@ -69,12 +69,12 @@
 				{#each data.decks as deck (deck.code)}
 					<a class="deck-card" href={resolve('/[lang]', { lang: deck.code })}>
 						<div class="deck-top">
-							<span class="flag">{deck.flag}</span>
+							<span class="flag" aria-hidden="true">{deck.flag}</span>
 							<span class="count-pill mono">{deck.count}</span>
 						</div>
 
 						<div class="deck-body">
-							<h2>{deck.language}</h2>
+							<h2 lang={deck.code}>{deck.language}</h2>
 							<p class="muted">→ {deck.target}</p>
 						</div>
 

@@ -29,7 +29,7 @@ entries:
     type: phrase
     tags: [funny]
     priority: 1
-    note: The villain's horse is always the slower one in films.
+    note: In Filmen ist das Pferd des Bösewichts immer das langsamere.
 
   - term: Con paciencia y saliva, el elefante se la metió a la hormiga
     de: Mit Geduld schafft man alles
@@ -37,7 +37,7 @@ entries:
     type: phrase
     tags: [funny, vulgar]
     priority: 1
-    note: Be patient and take it slowly.
+    note: Rät zu Geduld und kleinen Schritten.
 
   - term: Me estoy meando
     de: Ich muss pinkeln
@@ -58,19 +58,19 @@ entries:
     type: word
     tags: [vulgar]
     priority: 1
-    note: Also means a slap ("una hostia").
+    note: Heißt auch Ohrfeige („una hostia“).
 
   - term: Mierda
     de: Scheiße
     type: word
-    tags: [funny]
+    tags: [funny, vulgar]
     priority: 1
 
   - term: ¡Joder!
     de: Verdammt! / Scheiße!
     literal: ficken
     type: word
-    tags: [funny]
+    tags: [funny, vulgar]
     priority: 1
 
   - term: Me cago en la puta
@@ -79,7 +79,7 @@ entries:
     type: phrase
     tags: [vulgar]
     priority: 1
-    note: Extreme anger or frustration.
+    note: Extreme Wut oder Frust.
 
   - term: Me cago en la leche
     de: Verdammt nochmal! / So ein Mist!
@@ -87,7 +87,7 @@ entries:
     type: phrase
     tags: [funny]
     priority: 1
-    note: Also from surprise.
+    note: Auch aus Überraschung.
 
   - term: Me cago en la hostia
     de: Verflucht nochmal! / Kruzifix nochmal!
@@ -95,7 +95,7 @@ entries:
     type: phrase
     tags: [vulgar]
     priority: 1
-    note: Venting strong frustration or anger.
+    note: Bei starkem Frust oder Ärger.
 
   - term: ¡Coño!
     de: Verdammt! / Scheiße!
@@ -103,14 +103,14 @@ entries:
     type: word
     tags: [vulgar, common]
     priority: 1
-    note: Like hostia or joder — surprise, annoyance, emphasis.
+    note: Wie hostia oder joder, für Überraschung, Ärger oder Nachdruck.
 
   - term: ¡Ni de coña!
     de: Auf gar keinen Fall!
     type: phrase
     tags: [vulgar]
     priority: 1
-    note: Stronger than "no way".
+    note: Stärker als „auf keinen Fall“.
 
   - term: ¡Qué cachondo/a (eres)!
     de: Du bist (so) ein Witzbold!
@@ -123,7 +123,7 @@ entries:
     type: phrase
     tags: [funny]
     priority: 1
-    note: Amazement or excitement — very Spanish.
+    note: Staunen oder Begeisterung, sehr spanisch.
 
   - term: ¡Cállate la boca!
     de: Halt den Mund! / Halt die Fresse!
@@ -136,7 +136,7 @@ entries:
     type: phrase
     tags: [funny, vulgar]
     priority: 1
-    note: A crude, funny way to say you don't care.
+    note: Derb und lustig für „ist mir egal“.
 
   - term: Qué tiempo más de mierda hace hoy
     de: Das Wetter ist heute scheiße
@@ -155,7 +155,7 @@ entries:
     type: phrase
     tags: [funny]
     priority: 1
-    note: Always positive.
+    note: Immer positiv.
 
   - term: No me entero de nada
     de: Ich verstehe nur Bahnhof
@@ -211,7 +211,7 @@ entries:
     type: phrase
     tags: [rude]
     priority: 1
-    note: For an annoying person or thing.
+    note: Für eine nervige Person oder Sache.
 
   - term: ¡Es la polla!
     de: Das ist der Hammer! / Das ist geil!
@@ -233,7 +233,7 @@ entries:
     type: phrase
     tags: [proverb]
     priority: 1
-    note: Every rumour has some truth in it.
+    note: An jedem Gerücht ist etwas dran.
 
   - term: Camarón que se duerme, se lo lleva la corriente
     de: Wer schläft, verliert
@@ -241,7 +241,7 @@ entries:
     type: phrase
     tags: [proverb]
     priority: 1
-    note: Stay alert or you miss your chance.
+    note: Wer nicht aufpasst, verpasst seine Chance.
 
   # ── Priority 2: slang and the filler words locals use all the time
 
@@ -256,42 +256,42 @@ entries:
     type: word
     tags: [thing]
     priority: 2
-    note: Like Subway, but better.
+    note: Wie bei Subway, nur besser.
 
   - term: ¿Qué tal todo? / ¿Cómo va todo?
     de: Wie läuft alles so?
     type: question
     tags: [common]
     priority: 2
-    note: Conversation starter.
+    note: Einstieg ins Gespräch.
 
   - term: ¿Qué cuentas?
     de: Was gibt's Neues? / Was erzählst du?
     type: question
     tags: [common]
     priority: 2
-    note: Casual conversation starter.
+    note: Lockerer Einstieg ins Gespräch.
 
   - term: Vale
     de: Okay / In Ordnung / Alles klar
     type: word
     tags: [common]
     priority: 2
-    note: THE most important Spanish word. Vale, vamos, Carmen.
+    note: DAS wichtigste spanische Wort. Vale, vamos, Carmen.
 
   - term: Ya ves / Ya te digo
     de: Sag ich ja / Kenn ich / Eben!
     type: phrase
     tags: [common]
     priority: 2
-    note: Like "exactly!" or "told you so!".
+    note: Wie „genau!“ oder „hab ich doch gesagt!“.
 
   - term: Qué va / Para nada
     de: Quatsch! / Auf keinen Fall / Gar nicht
     type: phrase
     tags: [common]
     priority: 2
-    note: Casual, strong disagreement.
+    note: Lockerer, deutlicher Widerspruch.
 
   - term: Me mola
     de: Ich mag das / Das gefällt mir
@@ -450,7 +450,7 @@ entries:
     type: phrase
     tags: [common]
     priority: 2
-    note: Saying yes to a plan.
+    note: Zusage zu einem Plan.
 
   - term: Estoy agobiadísimo/a
     de: Ich bin total im Stress
@@ -463,7 +463,7 @@ entries:
     type: phrase
     tags: [common]
     priority: 2
-    note: Currar is slang for trabajar.
+    note: Currar ist Umgangssprache für trabajar.
 
   - term: ¿Vamos a tapear?
     de: Gehen wir Tapas essen?
@@ -478,28 +478,28 @@ entries:
     type: question
     tags: [common]
     priority: 3
-    note: The most casual greeting.
+    note: Die lockerste Begrüßung.
 
   - term: Totalmente
     de: Total / Absolut
     type: word
     tags: [common]
     priority: 3
-    note: An emphatic "sí".
+    note: Ein nachdrückliches „sí“.
 
   - term: Claro / Claro que sí
     de: Klar / Na klar / Natürlich
     type: word
     tags: [common]
     priority: 3
-    note: The basic way to agree.
+    note: Die normale Art zuzustimmen.
 
   - term: Desde luego
     de: Allerdings / Selbstverständlich
     type: word
     tags: [common]
     priority: 3
-    note: Strong agreement, slightly formal.
+    note: Starke Zustimmung, leicht förmlich.
 
   - term: Pues no sé
     de: Tja, ich weiß nicht
@@ -518,7 +518,7 @@ entries:
     type: phrase
     tags: [common]
     priority: 3
-    note: Introduces an opinion.
+    note: Leitet eine Meinung ein.
 
   - term: (A mí) me da igual
     de: Mir ist das egal
@@ -543,7 +543,7 @@ entries:
     type: question
     tags: [common]
     priority: 3
-    note: Suggesting something.
+    note: Für einen Vorschlag.
 
   - term: ¿Por qué no…?
     de: Warum machen/gehen wir nicht…?
@@ -769,7 +769,7 @@ entries:
     type: phrase
     tags: [common]
     priority: 3
-    note: The standard answer to "¿Cómo estás?".
+    note: Die übliche Antwort auf „¿Cómo estás?“.
 
   - term: Muy bien
     de: Sehr gut
@@ -782,7 +782,7 @@ entries:
     type: word
     tags: [common]
     priority: 3
-    note: Softens a statement.
+    note: Schwächt eine Aussage ab.
 
   - term: Hoy
     de: Heute
@@ -795,7 +795,7 @@ entries:
     type: word
     tags: [common]
     priority: 3
-    note: Also "morning" — "por la mañana".
+    note: Heißt auch Morgen als Tageszeit („por la mañana“).
 
   - term: ¿Puedes…?
     de: Kannst du…?
@@ -832,7 +832,7 @@ entries:
     type: phrase
     tags: [common]
     priority: 3
-    note: Perdón also gets someone's attention; lo siento is a real apology.
+    note: Mit perdón spricht man auch jemanden an. Lo siento ist eine echte Entschuldigung.
 
   - term: ¡Muchas gracias!
     de: Vielen Dank!

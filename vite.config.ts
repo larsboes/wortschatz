@@ -10,7 +10,8 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter(),
+			// GitHub Pages shows 404.html for an unknown address.
+			adapter: adapter({ fallback: '404.html' }),
 			// GitHub Pages serves a project site below its repository name.
 			paths: { base: '/wortschatz' }
 		})

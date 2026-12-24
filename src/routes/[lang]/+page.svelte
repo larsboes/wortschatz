@@ -62,10 +62,10 @@
 
 	<header class="deck-head">
 		<div class="deck-title">
-			<span class="big-flag">{deck.flag}</span>
+			<span class="big-flag" aria-hidden="true">{deck.flag}</span>
 			<div>
 				<span class="mono muted">{deck.entries.length} Einträge · Ziel: {deck.target}</span>
-				<h1>{deck.language}</h1>
+				<h1 lang={deck.code}>{deck.language}</h1>
 				{#if deck.links.length}
 					<p class="sources muted">
 						Mehr:
@@ -75,11 +75,11 @@
 			</div>
 		</div>
 
-		<div class="mode" role="tablist" aria-label="Ansicht wählen">
-			<button role="tab" aria-selected={mode === 'list'} onclick={() => (mode = 'list')}>
+		<div class="mode" role="group" aria-label="Ansicht wählen">
+			<button aria-pressed={mode === 'list'} onclick={() => (mode = 'list')}>
 				Liste
 			</button>
-			<button role="tab" aria-selected={mode === 'practice'} onclick={() => (mode = 'practice')}>
+			<button aria-pressed={mode === 'practice'} onclick={() => (mode = 'practice')}>
 				Üben
 			</button>
 		</div>
@@ -109,19 +109,19 @@
 	</div>
 
 	{#if mode === 'practice' && progress}
-		<Practice entries={filtered} {progress} language={deck.language} target={deck.target} speech={deck.speech} />
+		<Practice entries={filtered} {progress} code={deck.code} language={deck.language} target={deck.target} speech={deck.speech} />
 	{:else}
 		<div class="list-bar">
-			<span class="mono muted">{filtered.length} von {deck.entries.length} angezeigt</span>
+			<span class="mono muted" role="status">{filtered.length} von {deck.entries.length} angezeigt</span>
 		</div>
 
-		<ul class="entries">
+		<ul class="entries" role="list">
 			{#each filtered as e (e.id)}
-				<li class="entry-card" class:hit={hash === entryAnchor(e.id)} id={entryAnchor(e.id)}>
+				<li class={['entry-card', { hit: hash === entryAnchor(e.id) }]} id={entryAnchor(e.id)}>
 					<div class="head">
-						<span class="term">{e.term}{#if deck.speech}<Speak text={e.term} lang={deck.speech} />{/if}</span>
+						<span class="term"><span lang={deck.code}>{e.term}</span>{#if deck.speech}<Speak text={e.term} lang={deck.speech} />{/if}</span>
 						{#if progress && progress.box(e.id) > 0}
-							<span class="level" title="Fortschritt {progress.box(e.id)} von {MAX_BOX}">
+							<span class="level" role="img" aria-label="Fortschritt {progress.box(e.id)} von {MAX_BOX}">
 								{'●'.repeat(progress.box(e.id))}{'○'.repeat(MAX_BOX - progress.box(e.id))}
 							</span>
 						{/if}
@@ -130,7 +130,7 @@
 					{#if e.literal}<div class="literal muted">wörtlich: {e.literal}</div>{/if}
 					{#if e.note}<div class="note muted">{e.note}</div>{/if}
 					{#if e.example}
-						<div class="example"><i>{e.example.term}</i> — {e.example.de}</div>
+						<div class="example"><i lang={deck.code}>{e.example.term}</i> — {e.example.de}</div>
 					{/if}
 					<div class="meta mono muted">
 						{PRIORITY_LABEL[e.priority]} · {TYPE_LABEL[e.type]}
@@ -139,6 +139,9 @@
 				</li>
 			{/each}
 		</ul>
+		{#if !filtered.length}
+			<p class="muted">Keine Einträge für diesen Filter.</p>
+		{/if}
 	{/if}
 
 	<p class="edit muted">
@@ -210,7 +213,7 @@
 			color 0.15s ease;
 	}
 
-	.mode button[aria-selected='true'] {
+	.mode button[aria-pressed='true'] {
 		background: var(--accent);
 		color: var(--on-accent);
 	}

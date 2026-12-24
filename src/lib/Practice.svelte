@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import type { Entry } from './wortschatz.ts';
 	import { MAX_BOX, type Progress } from './progress.svelte.ts';
 	import Speak from './Speak.svelte';
@@ -7,16 +7,26 @@
 	let {
 		entries,
 		progress,
+		code,
 		language,
 		target,
 		speech
-	}: { entries: Entry[]; progress: Progress; language: string; target: string; speech?: string } =
-		$props();
+	}: {
+		entries: Entry[];
+		progress: Progress;
+		/** Language tag of the terms, e.g. "es". */
+		code: string;
+		language: string;
+		target: string;
+		speech?: string;
+	} = $props();
 
 	let reverse = $state(false);
 	let revealed = $state(false);
 	let current = $state<Entry | undefined>();
 	let last: string | undefined;
+	let card = $state<HTMLElement>();
+	let actions = $state<HTMLElement>();
 
 	const score = (e: Entry) => progress.box(e.id) + (e.priority - 1) * 2;
 
@@ -30,11 +40,29 @@
 		last = current.id;
 	}
 
+	/** Each step replaces the buttons, so the card takes the focus. Otherwise it would be lost. */
+	async function focusCard() {
+		await tick();
+		card?.focus({ preventScroll: true });
+		// On a phone the filters push the answer buttons below the screen edge.
+		actions?.scrollIntoView({ block: 'nearest' });
+	}
+
+	function reveal() {
+		revealed = true;
+		focusCard();
+	}
+
 	function grade(known: boolean) {
 		if (!current) return;
 		progress.grade(current.id, known);
 		next();
+		focusCard();
 	}
+
+	onMount(() => {
+		focusCard();
+	});
 
 	$effect(() => {
 		void entries;
@@ -42,10 +70,14 @@
 	});
 
 	function onkey(e: KeyboardEvent) {
-		if (e.target instanceof HTMLInputElement) return;
+		if (e.metaKey || e.ctrlKey || e.altKey || !current) return;
+		const target = e.target instanceof Element ? e.target : null;
+		if (target?.closest('input')) return;
 		if (e.key === ' ' && !revealed) {
+			// A focused button or link keeps its own Space key.
+			if (target?.closest('button, a')) return;
 			e.preventDefault();
-			revealed = true;
+			reveal();
 		} else if (revealed && e.key === '1') grade(false);
 		else if (revealed && e.key === '2') grade(true);
 	}
@@ -65,34 +97,37 @@
 	</div>
 
 	{#if current}
-		<div class="card" class:revealed>
+		<div class={['card', { revealed }]} bind:this={card} tabindex="-1" role="group" aria-label="Karte">
 			<div class="front">
-				{reverse ? current.de : current.term}
+				<span lang={reverse ? 'de' : code}>{reverse ? current.de : current.term}</span>
 				{#if speech && !reverse}<Speak text={current.term} lang={speech} />{/if}
 			</div>
 
 			{#if revealed}
 				<div class="back">
-					{reverse ? current.term : current.de}
+					<span lang={reverse ? code : 'de'}>{reverse ? current.term : current.de}</span>
 					{#if speech && reverse}<Speak text={current.term} lang={speech} />{/if}
 				</div>
 				{#if current.literal}<div class="muted literal">wörtlich: {current.literal}</div>{/if}
 				{#if current.note}<div class="muted note">{current.note}</div>{/if}
+				{#if current.example}
+					<div class="note"><i lang={code}>{current.example.term}</i> — {current.example.de}</div>
+				{/if}
 			{/if}
 
-			<div class="boxes" aria-label="Fortschritt {progress.box(current.id)} von {MAX_BOX}">
+			<div class="boxes" role="img" aria-label="Fortschritt {progress.box(current.id)} von {MAX_BOX}">
 				{#each { length: MAX_BOX }, i (i)}
-					<span class:on={i < progress.box(current.id)}></span>
+					<span class={{ on: i < progress.box(current.id) }}></span>
 				{/each}
 			</div>
 		</div>
 
-		<div class="actions">
+		<div class="actions" bind:this={actions}>
 			{#if revealed}
 				<button class="again" onclick={() => grade(false)}>Nochmal <kbd>1</kbd></button>
 				<button class="known" onclick={() => grade(true)}>Gewusst <kbd>2</kbd></button>
 			{:else}
-				<button class="reveal" onclick={() => (revealed = true)}>Aufdecken <kbd>Leertaste</kbd></button>
+				<button class="reveal" onclick={reveal}>Aufdecken <kbd>Leertaste</kbd></button>
 			{/if}
 		</div>
 	{:else}
@@ -157,6 +192,11 @@
 			box-shadow 0.2s ease;
 	}
 
+	/* A script focuses the card after each step. The buttons keep their own focus ring. */
+	.card:focus {
+		outline: none;
+	}
+
 	.card.revealed {
 		border-color: rgb(13 148 136 / 0.28);
 		box-shadow: var(--shadow-md);
@@ -204,6 +244,7 @@
 	}
 
 	.actions {
+		scroll-margin-bottom: 1rem;
 		display: flex;
 		gap: 0.75rem;
 		margin-top: 0.9rem;
@@ -238,8 +279,8 @@
 	}
 
 	.actions .reveal:hover {
-		background: #0f766e;
-		border-color: #0f766e;
+		background: var(--accent-hover);
+		border-color: var(--accent-hover);
 	}
 
 	kbd {

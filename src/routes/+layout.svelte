@@ -56,8 +56,6 @@
 
 <style>
 	.site-header {
-		/* Own transition group, so the header does not cross-fade with the page. */
-		view-transition-name: site-header;
 		position: sticky;
 		top: 0;
 		z-index: 40;
