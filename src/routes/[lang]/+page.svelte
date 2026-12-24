@@ -58,7 +58,7 @@
 />
 
 <main class="wide">
-	<a class="back mono" href={resolve('/wortschatz')}>← Wortschatz</a>
+	<a class="back mono" href={resolve('/')}>← Wortschatz</a>
 
 	<header class="deck-head">
 		<div class="deck-title">

@@ -18,7 +18,7 @@
 
 <main class="wide">
 	<header class="page-head">
-		<span class="eyebrow mono">Phrasebook · {data.decks.length} Decks · {totalEntries} Entries</span>
+		<span class="eyebrow mono">{data.decks.length} Listen · {totalEntries} Einträge</span>
 		<h1>Wortschatz</h1>
 		<p class="lead muted">
 			Wörter, Ausdrücke und Dialekte, die ich auf Reisen und im Alltag sammle—immer mit Deutsch
@@ -51,7 +51,7 @@
 			{:else}
 				<div class="results-grid">
 					{#each results.slice(0, LIMIT) as e (e.deck + e.id)}
-						<a class="result-card" href={resolve('/wortschatz/[lang]', { lang: e.deck })}>
+						<a class="result-card" href={resolve('/[lang]', { lang: e.deck })}>
 							<div class="result-top">
 								<span class="flag">{e.flag}</span>
 								<span class="mono muted">{e.deck}</span>
@@ -67,7 +67,7 @@
 		<section class="section">
 			<div class="decks-grid">
 				{#each data.decks as deck (deck.code)}
-					<a class="deck-card" href={resolve('/wortschatz/[lang]', { lang: deck.code })}>
+					<a class="deck-card" href={resolve('/[lang]', { lang: deck.code })}>
 						<div class="deck-top">
 							<span class="flag">{deck.flag}</span>
 							<span class="count-pill mono">{deck.count}</span>
