@@ -1,5 +1,7 @@
 # Wortschatz
 
+**[Open the site](https://larsboes.github.io/wortschatz/)**
+
 A phrasebook with practice mode. It collects words, phrases and dialects, with German as the target language.
 It is a static SvelteKit site, built with Bun. The site is in German.
 
@@ -30,7 +32,7 @@ The base path is `/wortschatz`, set in [`vite.config.ts`](vite.config.ts), becau
 
 ## Publish
 
-Nothing publishes the site yet. The [workflow](.github/workflows/check.yml) only checks and builds it.
+Every push to `main` publishes the site when the checks pass. The [workflow](.github/workflows/check.yml) also checks each pull request.
 
 ## Licence
 

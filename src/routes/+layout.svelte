@@ -2,7 +2,7 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
-	import { REPO, SITE_ORIGIN, SITE_TITLE } from '#lib/site.ts';
+	import { REPO, SITE_TITLE } from '#lib/site.ts';
 	import { syncSchemeAcrossTabs, toggleScheme } from '#lib/theme.ts';
 	import type { LayoutProps } from './$types';
 
@@ -48,7 +48,6 @@
 	<div class="footer-inner">
 		<span class="mono muted">Wortschatz von Lars Boes</span>
 		<div class="footer-links">
-			<a href={SITE_ORIGIN}>Website</a>
 			<a href={REPO}>GitHub</a>
 		</div>
 	</div>
